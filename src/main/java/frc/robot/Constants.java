@@ -66,12 +66,12 @@ public final class Constants {
     public static final double pivotD = 0;
     public static final double pivotKcos = .3; //in voltage
     public static final double pivotStowAngle = 15;
-    public static final double pivotL1Angle = 70;
+    public static final double pivotL1Angle = 60;
     public static final double pivotTransferAngle = 120;
-    public static final double pivotGroundAngle = 140;
+    public static final double pivotGroundAngle = 142;
     public static final double horizontalAngle = 134.5;
     public static final double rollerDutyCycleSpeed = 0.1;
-    public static final int pivotGearRatio = 60;
+    public static final int pivotGearRatio = 65;
     public static final int rollerGearRatio = 3;
     public static final double rollerRelativeEncoderVelocityConversionFactor = 1.0/rollerGearRatio;;
     public static final double pivotRelativeEncoderVelocityConversionFactor = 1.0/pivotGearRatio;

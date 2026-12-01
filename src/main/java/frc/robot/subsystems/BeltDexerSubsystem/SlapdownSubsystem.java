@@ -105,7 +105,7 @@ public class SlapdownSubsystem extends SubsystemBase {
   }
 
   //make this later
-  public void setRollerReversed(boolean enabled) {
+  public void setRollerReversed(boolean enabled) { 
     if (enabled) {
       rollerPid.setSetpoint(-SlapdownConstants.rollerVelocity, SparkBase.ControlType.kVelocity);
     }

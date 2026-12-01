@@ -67,7 +67,7 @@ public final class Constants {
     public static final double pivotKcos = .8; //in voltage
     public static final double pivotStowAngle = 10;
     public static final double pivotL1Angle = 70;
-    public static final double pivotTransferAngle = 110;
+    public static final double pivotTransferAngle = 120;
     public static final double pivotGroundAngle = 140;
     public static final double horizontalAngle = 134.5;
     public static final double rollerDutyCycleSpeed = 0.1;

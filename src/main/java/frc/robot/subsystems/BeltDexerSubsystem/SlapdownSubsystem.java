@@ -44,7 +44,7 @@ public class SlapdownSubsystem extends SubsystemBase {
         pivotMotorConfigRight = new SparkMaxConfig();
         rollerMotorConfig = new SparkMaxConfig();
         pivotMotorConfigLeft.inverted(SlapdownConstants.invertPivot);
-        pivotMotorConfigLeft.idleMode(IdleMode.kCoast);
+        pivotMotorConfigLeft.idleMode(IdleMode.kBrake);
         pivotMotorConfigLeft.smartCurrentLimit(SlapdownConstants.pivotCurrentLimit);
         pivotMotorConfigLeft.encoder.positionConversionFactor(SlapdownConstants.pivotRelativeEncoderPositionConversionFactor); //gear ratio was 96 is now 60
         pivotMotorConfigLeft.encoder.velocityConversionFactor(SlapdownConstants.pivotRelativeEncoderVelocityConversionFactor);
@@ -60,6 +60,7 @@ public class SlapdownSubsystem extends SubsystemBase {
         rollerMotorConfig.smartCurrentLimit(SlapdownConstants.rollerCurrentLimit);
         // isRollerEnabled = false;
         pivotMotorConfigRight.follow(pivotMotorLeft, true);
+        pivotMotorConfigRight.idleMode(IdleMode.kBrake);
         rollerMotorConfig.encoder.velocityConversionFactor(SlapdownConstants.rollerRelativeEncoderVelocityConversionFactor);
 
         pivotMotorLeft.configure(pivotMotorConfigLeft, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);

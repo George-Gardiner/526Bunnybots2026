@@ -43,10 +43,10 @@ public class RobotContainer
     driverXbox.povLeft().onTrue(swerve.zeroGyro());
     //driverXbox.povRight().onTrue(swerve.setWheelsZero());
     // Slapdown command binds
-    driverXbox.y().onTrue(slapdown.l1Command()); 
+    driverXbox.b().onTrue(slapdown.stowCommand());
+    driverXbox.y().onTrue(slapdown.l1Command());
+    driverXbox.x().onTrue(slapdown.transferCommand());
     driverXbox.a().onTrue(slapdown.groundCommand());
-    driverXbox.b().onTrue(slapdown.transferCommand());
-    driverXbox.x().onTrue(slapdown.stowCommand());
     //driverXbox.x().onTrue(); someday vision...
     driverXbox.leftTrigger().whileTrue(slapdown.rollerIntakeCommand());
     driverXbox.rightTrigger().whileTrue(slapdown.rollerOutakeCommand());

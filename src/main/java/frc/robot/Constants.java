@@ -61,11 +61,11 @@ public final class Constants {
     public static final boolean invertRoller = true;
     public static final int pivotCurrentLimit = 40;
     public static final int rollerCurrentLimit = 40;
-    public static final double pivotP = 0.003;
-    public static final double pivotI = 0;
+    public static final double pivotP = 0.006;
+    public static final double pivotI = 0.000002;
     public static final double pivotD = 0;
-    public static final double pivotKcos = .8; //in voltage
-    public static final double pivotStowAngle = 10;
+    public static final double pivotKcos = .3; //in voltage
+    public static final double pivotStowAngle = 15;
     public static final double pivotL1Angle = 70;
     public static final double pivotTransferAngle = 120;
     public static final double pivotGroundAngle = 140;

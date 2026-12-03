@@ -15,6 +15,7 @@ public class RobotContainer
 {
 
   final CommandXboxController driverXbox = new CommandXboxController(0);
+  final CommandXboxController operatorXbox = new CommandXboxController(1);
 
   private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
   private final BeltDexerSubsystem indexer = new BeltDexerSubsystem();
@@ -47,12 +48,20 @@ public class RobotContainer
     driverXbox.y().onTrue(slapdown.l1Command());
     driverXbox.x().onTrue(slapdown.transferCommand());
     driverXbox.a().onTrue(slapdown.groundCommand());
+    operatorXbox.b().onTrue(slapdown.stowCommand());
+    operatorXbox.y().onTrue(slapdown.l1Command());
+    operatorXbox.x().onTrue(slapdown.transferCommand());
+    operatorXbox.a().onTrue(slapdown.groundCommand());
     //driverXbox.x().onTrue(); someday vision...
     driverXbox.leftTrigger().whileTrue(slapdown.rollerIntakeCommand());
     driverXbox.rightTrigger().whileTrue(slapdown.rollerOutakeCommand());
+    operatorXbox.leftTrigger().whileTrue(slapdown.rollerIntakeCommand());
+    operatorXbox.rightTrigger().whileTrue(slapdown.rollerOutakeCommand());
     //driverXbox.rightStick().onTrue(slapdown.stowCommand());
     //Indexer command binds
     driverXbox.leftBumper().whileTrue(indexer.runReverseDexer());
     driverXbox.rightBumper().whileTrue(indexer.runDexer());
+    operatorXbox.leftBumper().whileTrue(indexer.runReverseDexer());
+    operatorXbox.rightBumper().whileTrue(indexer.runDexer());
   }
 }

@@ -51,7 +51,7 @@ public final class Constants {
     public static final double beltRelativeEncoderVelocityConversionFactor = 1.0 / BeltDexerConstants.beltGearRatio;
     public static final double beltRelativeEncoderPositionConversionFactor = 360.0 / BeltDexerConstants.beltGearRatio;  
     public static final double wheelRelativeEncoderVelocityConversionFactor = 1.0 / BeltDexerConstants.wheelGearRatio;
-    public static final double wheelRelativeEncoderPositionConversionFactor = 360.0 / BeltDexerConstants.wheelGearRatio;                                                                    = 360 / BeltDexerConstants.gearRatioA
+    public static final double wheelRelativeEncoderPositionConversionFactor = 360.0 / BeltDexerConstants.wheelGearRatio;                                                          
   }
   public static class SlapdownConstants {
     public static final double rollerVelocity = 3000;

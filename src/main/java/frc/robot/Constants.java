@@ -34,20 +34,24 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
   }
   public static class BeltDexerConstants {
-    public static final int MotorcanIDA = 14;
-    public static final int MotorcanIDB = 15;
-    public static final double gearRatioA = 1;
-    public static final double gearRatioB = 3;
-    public static final boolean invertA = false;
-    public static final boolean invertB = false;
-    public static final double MotorAP = 1;
-    public static final double MotorAI = 0;
-    public static final double MotorAD = 0;
-    public static final double MotorBP = 1;
-    public static final double MotorBI = 0;
-    public static final double MotorBD = 0;
-    public static final double MotorASpeed = 0.3;
-    public static final double MotorBSpeed = 0.9;
+    public static final int wheelMotorID = 14;
+    public static final int beltMotorID = 15;
+    public static final double wheelGearRatio = 1;
+    public static final double beltGearRatio = 3;
+    public static final boolean invertWheel = false;
+    public static final boolean invertBelt = false;
+    public static final double wheelMotorP = 1;
+    public static final double wheelMotorI = 0;
+    public static final double wheelMotorD = 0;
+    public static final double beltMotorP = 1;
+    public static final double beltMotorI = 0;
+    public static final double beltMotorD = 0;
+    public static final double wheelMotorSpeed = 7000;
+    public static final double beltMotorSpeed = 6000;
+    public static final double beltRelativeEncoderVelocityConversionFactor = 1.0 / BeltDexerConstants.beltGearRatio;
+    public static final double beltRelativeEncoderPositionConversionFactor = 360.0 / BeltDexerConstants.beltGearRatio;  
+    public static final double wheelRelativeEncoderVelocityConversionFactor = 1.0 / BeltDexerConstants.wheelGearRatio;
+    public static final double wheelRelativeEncoderPositionConversionFactor = 360.0 / BeltDexerConstants.wheelGearRatio;                                                          
   }
   public static class SlapdownConstants {
     public static final double rollerVelocity = 3000;
@@ -73,7 +77,7 @@ public final class Constants {
     public static final double rollerDutyCycleSpeed = 0.1;
     public static final int pivotGearRatio = 96;
     public static final int rollerGearRatio = 3;
-    public static final double rollerRelativeEncoderVelocityConversionFactor = 1.0/rollerGearRatio;;
+    public static final double rollerRelativeEncoderVelocityConversionFactor = 1.0/rollerGearRatio;
     public static final double pivotRelativeEncoderVelocityConversionFactor = 1.0/pivotGearRatio;
     public static final double pivotRelativeEncoderPositionConversionFactor = 360.0/pivotGearRatio;
     public static final double pivotAbsoluteEncoderPositionConversionFactor = 360.0;

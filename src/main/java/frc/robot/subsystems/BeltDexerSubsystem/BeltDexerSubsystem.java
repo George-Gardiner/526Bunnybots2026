@@ -16,73 +16,73 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.BeltDexerConstants;
 
 public class BeltDexerSubsystem extends SubsystemBase {
-    private SparkMax motorA;
-    private SparkMax motorB;
-    private SparkClosedLoopController pidA;
-    private SparkClosedLoopController pidB;
+    private SparkMax wheelMotor;
+    private SparkMax beltMotor;
+    private SparkClosedLoopController wheelPid;
+    private SparkClosedLoopController beltPid;
 
     public BeltDexerSubsystem() {
-        motorA = new SparkMax(BeltDexerConstants.MotorcanIDA, SparkLowLevel.MotorType.kBrushless);
-        motorB = new SparkMax(BeltDexerConstants.MotorcanIDB, SparkLowLevel.MotorType.kBrushless);
-        SparkMaxConfig configA = new SparkMaxConfig();
-        SparkMaxConfig configB = new SparkMaxConfig();
-        configA.inverted(BeltDexerConstants.invertA);
-        configB.inverted(BeltDexerConstants.invertB);
-        configA.idleMode(SparkBaseConfig.IdleMode.kCoast);
-        configB.idleMode(SparkBaseConfig.IdleMode.kCoast);
-        configA.smartCurrentLimit(40);
-        configB.smartCurrentLimit(40);
-        configA.encoder
-                .positionConversionFactor(360 / BeltDexerConstants.gearRatioA)
-                .velocityConversionFactor((360.0/60.0) / BeltDexerConstants.gearRatioA);
-        configB.encoder
-                .positionConversionFactor(360 / BeltDexerConstants.gearRatioB)
-                .velocityConversionFactor((360.0/60.0) / BeltDexerConstants.gearRatioB);
-        configA.closedLoop
-                .pid(BeltDexerConstants.MotorAP, BeltDexerConstants.MotorAI, BeltDexerConstants.MotorAD);
-        configB.closedLoop
-                .pid(BeltDexerConstants.MotorBP, BeltDexerConstants.MotorBI, BeltDexerConstants.MotorBD);
-        motorA.configure(configA, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-        motorB.configure(configB, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        wheelMotor = new SparkMax(BeltDexerConstants.wheelMotorID, SparkLowLevel.MotorType.kBrushless);
+        beltMotor = new SparkMax(BeltDexerConstants.beltMotorID, SparkLowLevel.MotorType.kBrushless);
+        SparkMaxConfig wheelConfig = new SparkMaxConfig();
+        SparkMaxConfig beltConfig = new SparkMaxConfig();
+        wheelConfig.inverted(BeltDexerConstants.invertWheel);
+        beltConfig.inverted(BeltDexerConstants.invertBelt);
+        wheelConfig.idleMode(SparkBaseConfig.IdleMode.kCoast);
+        beltConfig.idleMode(SparkBaseConfig.IdleMode.kCoast);
+        wheelConfig.smartCurrentLimit(40);
+        beltConfig.smartCurrentLimit(40);
+        wheelConfig.encoder
+                .positionConversionFactor(BeltDexerConstants.wheelRelativeEncoderPositionConversionFactor)
+                .velocityConversionFactor(BeltDexerConstants.wheelRelativeEncoderVelocityConversionFactor);
+        beltConfig.encoder
+                .positionConversionFactor(BeltDexerConstants.beltRelativeEncoderPositionConversionFactor)
+                .velocityConversionFactor(BeltDexerConstants.beltRelativeEncoderVelocityConversionFactor);
+        wheelConfig.closedLoop
+                .pid(BeltDexerConstants.wheelMotorP, BeltDexerConstants.wheelMotorI, BeltDexerConstants.wheelMotorD);
+        beltConfig.closedLoop
+                .pid(BeltDexerConstants.beltMotorP, BeltDexerConstants.beltMotorI, BeltDexerConstants.beltMotorD);
+        wheelMotor.configure(wheelConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        beltMotor.configure(beltConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        pidA = motorA.getClosedLoopController();
-        pidB = motorB.getClosedLoopController();
+        wheelPid = wheelMotor.getClosedLoopController();
+        beltPid = beltMotor.getClosedLoopController();
     }
 
-    public void setMotorAPosition(double position) { // in rotations according to setSetpoint, but will be converted to degrees by the encoder conversion factor maybe, idk, maybe not
-        pidA.setSetpoint(position, SparkBase.ControlType.kPosition);
+    public void setWheelMotorPosition(double position) { // in rotations according to setSetpoint, but will be converted to degrees by the encoder conversion factor maybe, idk, maybe not
+        wheelPid.setSetpoint(position, SparkBase.ControlType.kPosition);
     }
 
-    public void setMotorBPosition(double position) {
-        pidB.setSetpoint(position, SparkBase.ControlType.kPosition);
+    public void setBeltMotorPosition(double position) {
+        beltPid.setSetpoint(position, SparkBase.ControlType.kPosition);
     }
  
-    public void setMotorAVelocity(double velocity) {
-        pidA.setSetpoint(velocity, SparkBase.ControlType.kVelocity);
+    public void setWheelMotorVelocity(double velocity) { // in RPM
+        wheelPid.setSetpoint(velocity, SparkBase.ControlType.kVelocity);
     }
 
-    public void setMotorBVelocity(double velocity) {
-        pidB.setSetpoint(velocity, SparkBase.ControlType.kVelocity);
+    public void setBeltMotorVelocity(double velocity) {
+        beltPid.setSetpoint(velocity, SparkBase.ControlType.kVelocity);
     }
 
-    public void setMotorAPower(double power) {
-        motorA.set(power);
+    public void setWheelMotorPower(double power) { // PWM/Duty cycle - accepts range from -1.0 to 1.0
+        wheelMotor.set(power);
     }
 
-    public void setMotorBPower(double power) {
-        motorB.set(power);
+    public void setBeltMotorPower(double power) {
+        beltMotor.set(power);
     }
 
     public void stop() {
-        motorA.stopMotor();
-        motorB.stopMotor();
+        wheelMotor.stopMotor();
+        beltMotor.stopMotor();
     }
 
     public Command runDexer() {
         return Commands.startEnd(
             () -> {
-                motorA.set(-BeltDexerConstants.MotorASpeed);
-                motorB.set(-BeltDexerConstants.MotorBSpeed);
+                setWheelMotorVelocity(-BeltDexerConstants.wheelMotorSpeed);
+                setBeltMotorVelocity(-BeltDexerConstants.beltMotorSpeed);
             },
             () -> {
                 stop();
@@ -94,8 +94,8 @@ public class BeltDexerSubsystem extends SubsystemBase {
     public Command runReverseDexer() {
         return Commands.startEnd(
             () -> {
-                motorA.set(BeltDexerConstants.MotorASpeed);
-                motorB.set(BeltDexerConstants.MotorBSpeed);
+                setWheelMotorVelocity(BeltDexerConstants.wheelMotorSpeed);
+                setBeltMotorVelocity(BeltDexerConstants.beltMotorSpeed);
             },
             () -> {
                 stop();

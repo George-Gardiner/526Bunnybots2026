@@ -1,4 +1,4 @@
-package frc.robot.subsystems.BeltDexerSubsystem;
+package frc.robot.subsystems.SlapdownSubsystem;
 
 import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;

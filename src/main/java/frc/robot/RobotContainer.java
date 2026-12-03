@@ -5,7 +5,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import frc.robot.subsystems.swervedrive.SwerveDriveSubsystem;
 import frc.robot.subsystems.BeltDexerSubsystem.BeltDexerSubsystem;
-import frc.robot.subsystems.BeltDexerSubsystem.SlapdownSubsystem;
+import frc.robot.subsystems.SlapdownSubsystem.SlapdownSubsystem;
 import yams.mechanisms.swerve.utility.SwerveInputStream;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModuleState;

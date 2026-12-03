@@ -119,6 +119,8 @@ public class SlapdownSubsystem extends SubsystemBase {
   public void setPivotAngle(double angle) {
     double currentAngle = throughBore.getPosition();
     double feedForward = -Math.cos((currentAngle - SlapdownConstants.horizontalAngle)/SlapdownConstants.pivotAbsoluteEncoderPositionConversionFactor * 2 * Math.PI) * SlapdownConstants.pivotKcos;
+    SmartDashboard.putNumber("Intake/Pivot Feed forward", feedForward);
+    SmartDashboard.putNumber("Intake/Pivot voltage", -pivotMotorLeft.getAppliedOutput()*pivotMotorLeft.getBusVoltage());
     pidPivotLeft.setSetpoint(angle, ControlType.kPosition, ClosedLoopSlot.kSlot0, feedForward, ArbFFUnits.kVoltage);
   }
 

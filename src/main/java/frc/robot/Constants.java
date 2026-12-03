@@ -32,6 +32,14 @@ package frc.robot;
 public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
+    public static final int kOperatorControllerPort = 1;
+    // Dance pad corner buttons (1-indexed HID buttons). The arrows are read as the POV hat.
+    // These are the usual PS2 adapter numbering; check them in the Driver Station USB tab
+    // and change here if your adapter reports them differently.
+    public static final int kPadSquare = 1;
+    public static final int kPadCross = 2;
+    public static final int kPadCircle = 3;
+    public static final int kPadTriangle = 4;
   }
   public static class BeltDexerConstants {
     public static final int MotorcanIDA = 14;

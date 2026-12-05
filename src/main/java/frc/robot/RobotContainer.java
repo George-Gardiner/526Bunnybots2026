@@ -35,14 +35,13 @@ public class RobotContainer
       .withAllianceRelativeControl()
       .deadband(0.1);
 
-  public RobotContainer()
-  {
+  public RobotContainer() {
     configureBindings();
     FollowPath.registerEventTrigger("slapdownGround", slapdown.groundCommand());
     autoChooser.setDefaultOption("Basic", getAutoBasic());
-  autoChooser.addOption("Oven", getAutoOven());
-  autoChooser.addOption("Pantry 1", getAutoPantry1());
-  SmartDashboard.putData("Auto Chooser", autoChooser);
+    autoChooser.addOption("Oven", getAutoOven());
+    autoChooser.addOption("Pantry 1", getAutoPantry1());
+    SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
   public Command getAutoOven() {

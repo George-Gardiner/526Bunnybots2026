@@ -46,8 +46,8 @@ public final class Constants {
     public static final double beltMotorP = 1;
     public static final double beltMotorI = 0;
     public static final double beltMotorD = 0;
-    public static final double wheelMotorSpeed = 7000;
-    public static final double beltMotorSpeed = 6000;
+    public static final double wheelMotorSpeed = 5000;
+    public static final double beltMotorSpeed = 4000;
     public static final double beltRelativeEncoderVelocityConversionFactor = 1.0 / BeltDexerConstants.beltGearRatio;
     public static final double beltRelativeEncoderPositionConversionFactor = 360.0 / BeltDexerConstants.beltGearRatio;  
     public static final double wheelRelativeEncoderVelocityConversionFactor = 1.0 / BeltDexerConstants.wheelGearRatio;

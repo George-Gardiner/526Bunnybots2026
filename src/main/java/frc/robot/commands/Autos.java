@@ -36,11 +36,12 @@ public final class Autos {
 
     return BLineCommands.sequence(
         beltDexer.runDexer().withTimeout(5.0),
-        pathBuilder.build(new Path("Oven-1"))
+        pathBuilder.build(new Path("Oven-1")).withTimeout(5),
+        slapdown.groundCommand()
     );
   }
 
-  public static Command getBasic(SwerveDriveSubsystem swerve) {
+  public static Command getBasic(SwerveDriveSubsystem swerve, SlapdownSubsystem slapdown) {
     FollowPath.Builder pathBuilder = new FollowPath.Builder(
         swerve,
         swerve.getSwerveDrive()::getPose,
@@ -52,7 +53,7 @@ public final class Autos {
     ).withDefaultShouldFlip()
      .withPoseReset(swerve.getSwerveDrive()::resetOdometry);
 
-    return pathBuilder.build(new Path("Basic-1"));
+    return BLineCommands.sequence(pathBuilder.build(new Path("Basic-1")), slapdown.groundCommand());
   }
 
   public static Command getPantry1(SwerveDriveSubsystem swerve, BeltDexerSubsystem beltDexer, SlapdownSubsystem slapdown) {
@@ -68,9 +69,10 @@ public final class Autos {
      .withPoseReset(swerve.getSwerveDrive()::resetOdometry);
 
     return BLineCommands.sequence(
-        slapdown.l1Command().withTimeout(5.0),
+        slapdown.l1Command().withTimeout(1.0),
         slapdown.rollerOutakeCommand().withTimeout(5),
-        pathBuilder.build(new Path("Pantry-1"))
+        pathBuilder.build(new Path("Pantry-1")).withTimeout(5),
+        slapdown.groundCommand()
     );
   }
 

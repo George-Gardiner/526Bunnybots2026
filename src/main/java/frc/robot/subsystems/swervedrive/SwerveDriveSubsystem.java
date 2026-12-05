@@ -64,7 +64,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
 
   public Command drive(SwerveInputStream stream) {
     return drive.drive(() -> ChassisSpeeds.fromFieldRelativeSpeeds(stream.get(),
-        new Rotation2d(drive.getGyroRotation3d().getZ())));
+        drive.getGyroRotation3d().toRotation2d()));
   }
 
   /** Zero the gyro heading. Bind this to a button combo for field recovery. */

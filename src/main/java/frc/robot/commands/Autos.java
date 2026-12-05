@@ -52,7 +52,7 @@ public final class Autos {
     ).withDefaultShouldFlip()
      .withPoseReset(swerve.getSwerveDrive()::resetOdometry);
 
-    return pathBuilder.build(new Path("Oven-1"));
+    return pathBuilder.build(new Path("Basic-1"));
   }
 
   public static Command getPantry1(SwerveDriveSubsystem swerve, BeltDexerSubsystem beltDexer, SlapdownSubsystem slapdown) {
@@ -70,7 +70,7 @@ public final class Autos {
     return BLineCommands.sequence(
         slapdown.l1Command().withTimeout(5.0),
         slapdown.rollerOutakeCommand().withTimeout(5),
-        pathBuilder.build(new Path("Oven-1"))
+        pathBuilder.build(new Path("Pantry-1"))
     );
   }
 

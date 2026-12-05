@@ -1,5 +1,4 @@
 package frc.robot;
-import edu.wpi.first.wpilibj2.command.button.CommandStadiaController;
 //testing testing Josie was here
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
@@ -7,11 +6,13 @@ import frc.robot.subsystems.swervedrive.SwerveDriveSubsystem;
 import frc.robot.subsystems.BeltDexerSubsystem.BeltDexerSubsystem;
 import frc.robot.subsystems.SlapdownSubsystem.SlapdownSubsystem;
 import yams.mechanisms.swerve.utility.SwerveInputStream;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.*;
+import frc.robot.commands.Autos;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 //a 0.3
 //b 0.9
+import frc.robot.lib.BLine.FollowPath;
 
 public class RobotContainer
 {
@@ -22,6 +23,7 @@ public class RobotContainer
   private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
   private final BeltDexerSubsystem indexer = new BeltDexerSubsystem();
   private final SlapdownSubsystem slapdown = new SlapdownSubsystem();
+  private final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
   private final SwerveInputStream driveAngularVelocity =
       // swerve.getAngularVelocityStream(
@@ -36,6 +38,27 @@ public class RobotContainer
   public RobotContainer()
   {
     configureBindings();
+    FollowPath.registerEventTrigger("slapdownGround", slapdown.groundCommand());
+    autoChooser.setDefaultOption("Basic", getAutoBasic());
+  autoChooser.addOption("Oven", getAutoOven());
+  autoChooser.addOption("Pantry 1", getAutoPantry1());
+  SmartDashboard.putData("Auto Chooser", autoChooser);
+  }
+
+  public Command getAutoOven() {
+    return Autos.getOven(swerve, indexer, slapdown);
+  }
+
+  public Command getAutoBasic() {
+    return Autos.getBasic(swerve);
+  }
+
+  public Command getAutonomousCommand() {
+    return autoChooser.getSelected();
+  }
+
+  public Command getAutoPantry1() {
+    return Autos.getPantry1(swerve, indexer, slapdown);
   }
 
   private void configureBindings()

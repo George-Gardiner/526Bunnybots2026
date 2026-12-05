@@ -49,7 +49,7 @@ public class RobotContainer
   }
 
   public Command getAutoBasic() {
-    return Autos.getBasic(swerve);
+    return Autos.getBasic(swerve, slapdown);
   }
 
   public Command getAutonomousCommand() {

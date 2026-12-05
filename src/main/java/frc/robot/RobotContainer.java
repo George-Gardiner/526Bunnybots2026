@@ -37,10 +37,10 @@ public class RobotContainer
 
   public RobotContainer() {
     configureBindings();
-    FollowPath.registerEventTrigger("slapdownGround", slapdown.groundCommand());
     autoChooser.setDefaultOption("Basic", getAutoBasic());
     autoChooser.addOption("Oven", getAutoOven());
     autoChooser.addOption("Pantry 1", getAutoPantry1());
+    autoChooser.addOption("Pantry 2", getAutoPantry2());
     SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
@@ -58,6 +58,10 @@ public class RobotContainer
 
   public Command getAutoPantry1() {
     return Autos.getPantry1(swerve, indexer, slapdown);
+  }
+
+  public Command getAutoPantry2() {
+    return Autos.getPantry2(swerve, indexer, slapdown);
   }
 
   private void configureBindings()

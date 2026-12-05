@@ -66,7 +66,7 @@ public final class Constants {
     public static final int pivotCurrentLimit = 40;
     public static final int rollerCurrentLimit = 40;
     public static final double pivotP = 0.008;
-    public static final double pivotI = 0;//.000003;
+    public static final double pivotI = 0.000003;
     public static final double pivotD = 0;//.2;
     public static final double pivotKcos = .58; //in voltage
     public static final double pivotStowAngle = 15;

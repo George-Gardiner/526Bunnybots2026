@@ -1,0 +1,33 @@
+{
+  "path_elements": [
+    {
+      "type": "event_trigger",
+      "t_ratio": 0.21212,
+      "lib_key": "slapdownGround"
+    },
+    {
+      "type": "waypoint",
+      "translation_target": {
+        "x_meters": 11.61244,
+        "y_meters": 4.36823,
+        "intermediate_handoff_radius_meters": 0.45,
+        "handoff_radius_source": "auto"
+      },
+      "rotation_target": {
+        "rotation_radians": 3.13914,
+        "profiled_rotation": true
+      }
+    }
+  ],
+  "tank_drive_direction": "forward",
+  "constraints": {
+    "max_velocity_meters_per_sec": [
+      {
+        "value": 4.5,
+        "start_ordinal": 0,
+        "end_ordinal": 0,
+        "source": "auto_velocity"
+      }
+    ]
+  }
+}

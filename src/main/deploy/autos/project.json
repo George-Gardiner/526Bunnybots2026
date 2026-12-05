@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "project_id": "project-20261205013919-9c963f84",
+  "display_name": "526Bunnybots2026-Autos",
+  "editor_config": {
+    "gui": {
+      "event_trigger_keys": [
+        "Groundtake",
+        "L1",
+        "slapdownGround",
+        "Stow"
+      ],
+      "robot": {
+        "length_meters": 0.9,
+        "width_meters": 0.91
+      },
+      "protrusions": {
+        "enabled": true,
+        "distance_meters": 0.46,
+        "side": "front",
+        "default_state": "hidden",
+        "show_on_event_keys": [
+          "Groundtake",
+          "L1"
+        ],
+        "hide_on_event_keys": [
+          "Stow"
+        ]
+      }
+    },
+    "kinematic_constraints": {
+      "default_auto_velocity_velocity_safety_factor": 1,
+      "default_auto_velocity_acceleration_safety_factor": 1,
+      "default_auto_velocity_merge_tolerance_meters_per_sec": 0.3
+    }
+  },
+  "paths": [
+    {
+      "path_id": "path-20261205013919-9c963f84",
+      "display_name": "Oven-1",
+      "file_name": "Oven-1.json",
+      "editor_metadata": {
+        "preview": {
+          "start_pose": {
+            "x_meters": 15.899274725274726,
+            "y_meters": 3.608538461538462,
+            "rotation_radians": -1.5696832230956597
+          }
+        },
+        "ranged_constraints": [
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 4.5,
+            "start_ordinal": 1,
+            "end_ordinal": 1,
+            "source": "auto_velocity",
+            "auto_velocity": {
+              "velocity_safety_factor": 1,
+              "acceleration_safety_factor": 1,
+              "merge_tolerance_meters_per_sec": 0.3,
+              "input_signature": "{\"solverVersion\":17,\"driveType\":\"swerve\",\"preview\":{\"start_pose\":{\"x_meters\":15.899274725274726,\"y_meters\":3.608538461538462,\"rotation_radians\":-1.5696832230956597}},\"tankDirection\":null,\"handoffModes\":[\"radius\",\"radius\"],\"pathElements\":[{\"type\":\"event_trigger\",\"tRatio\":0.21212090989748048},{\"type\":\"waypoint\",\"xMeters\":11.612439560439562,\"yMeters\":4.368230769230769,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":3.1391401574453743,\"profiledRotation\":true}],\"scalarConstraints\":{\"minVelocityMps\":null,\"minVelocityDegPerSec\":null,\"endTranslationTolerance\":null,\"endRotationTolerance\":null,\"maxVelocityMps\":null,\"maxAccelerationMps2\":null,\"maxVelocityDegPerSec\":null,\"maxAccelerationDegPerSec\":null},\"rangedConstraints\":[],\"config\":{\"endTranslationTolerance\":0.03,\"endRotationTolerance\":2,\"maxVelocityMps\":4.5,\"maxAccelerationMps2\":12,\"handoffRadiusMeters\":0.45,\"maxVelocityDegPerSec\":720,\"maxAccelerationDegPerSec\":1500,\"autoVelocityVelocitySafetyFactor\":1,\"autoVelocityAccelerationSafetyFactor\":1},\"options\":{\"velocitySafetyFactor\":1,\"accelerationSafetyFactor\":1,\"sampleStepMeters\":null,\"mergeToleranceMps\":0.3,\"includeGeneratedRadiiInCacheKey\":false}}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path_id": "path-93585618-a227-4dc4-827e-0b7df4db73f5",
+      "display_name": "Basic-1",
+      "file_name": "Basic-1.json",
+      "editor_metadata": {
+        "preview": {
+          "start_pose": {
+            "x_meters": 15.468887195121885,
+            "y_meters": 5.112385670731721,
+            "rotation_radians": 3.129751101841077
+          }
+        },
+        "ranged_constraints": [
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 4.5,
+            "start_ordinal": 1,
+            "end_ordinal": 1,
+            "source": "auto_velocity",
+            "auto_velocity": {
+              "velocity_safety_factor": 1,
+              "acceleration_safety_factor": 1,
+              "merge_tolerance_meters_per_sec": 0.3,
+              "input_signature": "{\"solverVersion\":17,\"driveType\":\"swerve\",\"preview\":{\"start_pose\":{\"x_meters\":15.468887195121885,\"y_meters\":5.112385670731721,\"rotation_radians\":3.129751101841077}},\"tankDirection\":null,\"handoffModes\":[\"radius\"],\"pathElements\":[{\"type\":\"waypoint\",\"xMeters\":11.567164634146293,\"yMeters\":5.099839939024404,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":-3.1235494990784587,\"profiledRotation\":true}],\"scalarConstraints\":{\"minVelocityMps\":null,\"minVelocityDegPerSec\":null,\"endTranslationTolerance\":null,\"endRotationTolerance\":null,\"maxVelocityMps\":null,\"maxAccelerationMps2\":null,\"maxVelocityDegPerSec\":null,\"maxAccelerationDegPerSec\":null},\"rangedConstraints\":[],\"config\":{\"endTranslationTolerance\":0.03,\"endRotationTolerance\":2,\"maxVelocityMps\":4.5,\"maxAccelerationMps2\":12,\"handoffRadiusMeters\":0.45,\"maxVelocityDegPerSec\":720,\"maxAccelerationDegPerSec\":1500,\"autoVelocityVelocitySafetyFactor\":1,\"autoVelocityAccelerationSafetyFactor\":1},\"options\":{\"velocitySafetyFactor\":1,\"accelerationSafetyFactor\":1,\"sampleStepMeters\":null,\"mergeToleranceMps\":0.3,\"includeGeneratedRadiiInCacheKey\":false}}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path_id": "path-d6b28370-7dc8-4c75-bfcf-a535dee3f976",
+      "display_name": "Pantry-1",
+      "file_name": "Pantry-1.json",
+      "editor_metadata": {
+        "preview": {
+          "start_pose": {
+            "x_meters": 15.36852134146335,
+            "y_meters": 7.47098323170732,
+            "rotation_radians": 1.5868163180124684
+          }
+        },
+        "ranged_constraints": [
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 4.5,
+            "start_ordinal": 1,
+            "end_ordinal": 1,
+            "source": "auto_velocity",
+            "auto_velocity": {
+              "velocity_safety_factor": 1,
+              "acceleration_safety_factor": 1,
+              "merge_tolerance_meters_per_sec": 0.3,
+              "input_signature": "{\"solverVersion\":17,\"driveType\":\"swerve\",\"preview\":{\"start_pose\":{\"x_meters\":15.36852134146335,\"y_meters\":7.47098323170732,\"rotation_radians\":1.5868163180124684}},\"tankDirection\":null,\"handoffModes\":[\"radius\"],\"pathElements\":[{\"type\":\"waypoint\",\"xMeters\":11.391524390243854,\"yMeters\":5.0622027439024535,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":-3.1347559323976806,\"profiledRotation\":true}],\"scalarConstraints\":{\"minVelocityMps\":null,\"minVelocityDegPerSec\":null,\"endTranslationTolerance\":null,\"endRotationTolerance\":null,\"maxVelocityMps\":null,\"maxAccelerationMps2\":null,\"maxVelocityDegPerSec\":null,\"maxAccelerationDegPerSec\":null},\"rangedConstraints\":[],\"config\":{\"endTranslationTolerance\":0.03,\"endRotationTolerance\":2,\"maxVelocityMps\":4.5,\"maxAccelerationMps2\":12,\"handoffRadiusMeters\":0.45,\"maxVelocityDegPerSec\":720,\"maxAccelerationDegPerSec\":1500,\"autoVelocityVelocitySafetyFactor\":1,\"autoVelocityAccelerationSafetyFactor\":1},\"options\":{\"velocitySafetyFactor\":1,\"accelerationSafetyFactor\":1,\"sampleStepMeters\":null,\"mergeToleranceMps\":0.3,\"includeGeneratedRadiiInCacheKey\":false}}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "path_groups": [],
+  "linked_targets": []
+}

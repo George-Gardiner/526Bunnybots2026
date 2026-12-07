@@ -50,7 +50,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
           .createSwerveDrive(cfg);
     } catch (Exception e) {
       throw new RuntimeException(e);
-    }
+    } 
   }
 
   public SwerveDrive getSwerveDrive() {

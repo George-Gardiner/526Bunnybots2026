@@ -28,6 +28,9 @@ import com.studica.frc.AHRS.NavXComType;
 
 import edu.wpi.first.units.measure.Angle;
 import static edu.wpi.first.units.Units.Degrees;
+import edu.wpi.first.math.*;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
 
 public class SwerveDriveSubsystem extends SubsystemBase {
 
@@ -41,7 +44,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
         .withSubsystem(this)
         .withTranslationController(new PIDController(2.5, 0.0, 0.0))
         .withRotationController(new PIDController(2.5, 0.0, 0.0))
-        .withGyro(() -> navX.getRotation3d())
+        .withGyro(() -> Degrees.of(navX.getAngle()))
         .withGyroInverted(true)
         .withTelemetry("swerve", TelemetryVerbosity.HIGH)
         .withGyroAngularVelocityScaleFactor(0.305);
@@ -50,7 +53,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
           .createSwerveDrive(cfg);
     } catch (Exception e) {
       throw new RuntimeException(e);
-    } 
+    }
   }
 
   public SwerveDrive getSwerveDrive() {
@@ -64,7 +67,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
 
   public Command drive(SwerveInputStream stream) {
     return drive.drive(() -> ChassisSpeeds.fromFieldRelativeSpeeds(stream.get(),
-        drive.getGyroRotation3d().toRotation2d()));
+        new Rotation2d(drive.getGyroAngle())));
   }
 
   /** Zero the gyro heading. Bind this to a button combo for field recovery. */
@@ -92,4 +95,21 @@ public class SwerveDriveSubsystem extends SubsystemBase {
   public void simulationPeriodic() {
     drive.simIterate();
   }
+
+  public void addVisionMeasurement(Pose2d visionRobotPoseMeters, double timestampSeconds, Matrix<N3, N1> visionMeasurementStdDevs) {
+    drive.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds, visionMeasurementStdDevs);
+  }
+
+  public Pose2d getPose() {
+    return drive.getPose();
+  }
+
+  public void drivePose() {
+    //drive.driveToPose();
+  }
+
+  public Rotation2d getRotation() {
+    return getPose().getRotation();
+  }
+
 }

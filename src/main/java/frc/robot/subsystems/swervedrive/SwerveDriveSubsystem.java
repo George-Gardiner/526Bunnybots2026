@@ -41,7 +41,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
         .withSubsystem(this)
         .withTranslationController(new PIDController(2.5, 0.0, 0.0))
         .withRotationController(new PIDController(2.5, 0.0, 0.0))
-        .withGyro(() -> navX.getRotation3d())
+        .withGyro(() -> Degrees.of(navX.getAngle()))
         .withGyroInverted(true)
         .withTelemetry("swerve", TelemetryVerbosity.HIGH)
         .withGyroAngularVelocityScaleFactor(0.305);
@@ -64,7 +64,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
 
   public Command drive(SwerveInputStream stream) {
     return drive.drive(() -> ChassisSpeeds.fromFieldRelativeSpeeds(stream.get(),
-        drive.getGyroRotation3d().toRotation2d()));
+        new Rotation2d(drive.getGyroAngle())));
   }
 
   /** Zero the gyro heading. Bind this to a button combo for field recovery. */

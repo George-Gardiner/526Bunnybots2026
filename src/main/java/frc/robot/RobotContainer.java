@@ -75,6 +75,8 @@ public class RobotContainer
     //Swerve command binds
     swerve.setDefaultCommand(swerve.drive(driveAngularVelocity));
     driverXbox.povLeft().onTrue(swerve.zeroGyro());
+    driverXbox.povUp().onTrue(swerve.toggleVisionMeasurement());
+    driverXbox.povDown().onTrue(swerve.resetOdometryToZero());
     //driverXbox.povRight().onTrue(swerve.setWheelsZero());
     // Slapdown command binds
     driverXbox.b().onTrue(slapdown.stowCommand());

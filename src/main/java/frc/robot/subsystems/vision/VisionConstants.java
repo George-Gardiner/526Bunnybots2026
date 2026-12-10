@@ -7,18 +7,28 @@
 
 package frc.robot.subsystems.vision;
 
+import java.io.IOException;
+
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.wpilibj.Filesystem;
 
 public class VisionConstants {
   // AprilTag layout
-  public static AprilTagFieldLayout aprilTagLayout =
-      AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
+  public static AprilTagFieldLayout aprilTagLayout;
+    static {
+        try {
+        aprilTagLayout = new AprilTagFieldLayout(
+            Filesystem.getDeployDirectory().toPath().resolve("Bunnybots_2026.json"));
+        } catch (IOException e) {
+        throw new RuntimeException("Couldn't load Bunnybots field layout", e);
+        }
+    }
 
   // Camera names, must match names configured on coprocessor
-  public static String camera0Name = "camera_0";
+  public static String camera0Name = "limelight-left";
   public static String camera1Name = "camera_1";
 
   // Robot to camera transforms

@@ -29,7 +29,7 @@ public class VisionConstants {
 
   // Camera names, must match names configured on coprocessor
   public static String camera0Name = "limelight-front";
-  public static String camera1Name = "camera_1";
+  public static String camera1Name = "limelight-back";
 
   // Robot to camera transforms
   // (Not used by Limelight, configure in web UI instead)

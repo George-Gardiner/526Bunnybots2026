@@ -6,8 +6,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 //testing testing Josie was here
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import frc.robot.commands.Autos;  
-
+import frc.robot.commands.Autos;
 import frc.robot.subsystems.BeltDexerSubsystem.BeltDexerSubsystem;
 import frc.robot.subsystems.SlapdownSubsystem.SlapdownSubsystem;
 import frc.robot.subsystems.swervedrive.SwerveDriveSubsystem;
@@ -82,7 +81,7 @@ public class RobotContainer
     driverXbox.povRight().onTrue(new AutoAlign(swerve, driveAngularVelocity));
     //driverXbox.povRight().onTrue(swerve.setWheelsZero());
     // Slapdown command binds
-    driverXbox.b().onTrue(slapdown.stowCommand());
+    driverXbox.b().onTrue(new AutoAlign(swerve, driveAngularVelocity));
     driverXbox.y().onTrue(slapdown.l1Command());
     driverXbox.x().onTrue(slapdown.transferCommand());
     driverXbox.a().onTrue(slapdown.groundCommand());

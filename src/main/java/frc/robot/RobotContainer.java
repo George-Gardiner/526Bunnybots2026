@@ -14,6 +14,8 @@ import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIOLimelight;
 import yams.mechanisms.swerve.utility.SwerveInputStream;
 import static frc.robot.subsystems.vision.VisionConstants.*;
+import frc.robot.commands.AimAtNearestTag;
+import frc.robot.commands.AutoAlign;
 
 public class RobotContainer
 {
@@ -77,6 +79,7 @@ public class RobotContainer
     driverXbox.povLeft().onTrue(swerve.zeroGyro());
     driverXbox.povUp().onTrue(swerve.toggleVisionMeasurement());
     driverXbox.povDown().onTrue(swerve.resetOdometryToZero());
+    driverXbox.povRight().onTrue(new AutoAlign(swerve, driveAngularVelocity));
     //driverXbox.povRight().onTrue(swerve.setWheelsZero());
     // Slapdown command binds
     driverXbox.b().onTrue(slapdown.stowCommand());

@@ -81,6 +81,11 @@ public class SwerveDriveSubsystem extends SubsystemBase {
     return Commands.runOnce(() -> disableVision = !disableVision).ignoringDisable(true);
   }
 
+  public void driveFieldRelative(ChassisSpeeds fieldRelativeSpeeds) {
+    drive.setRobotRelativeChassisSpeeds(
+      ChassisSpeeds.fromFieldRelativeSpeeds(fieldRelativeSpeeds, new Rotation2d(drive.getGyroAngle())));
+  }
+
   // this command is INTENTIONALLY confusing >:)
   public Command setWheelsZero() {
     return Commands.run(() -> drive.setSwerveModuleStates(new SwerveModuleState[] {

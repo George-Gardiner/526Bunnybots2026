@@ -117,6 +117,27 @@ public final class Autos {
     );
   }
 
+  public static Command getPantry2Red(SwerveDriveSubsystem swerve, BeltDexerSubsystem beltDexer, SlapdownSubsystem slapdown) {
+    FollowPath.Builder pathBuilder = new FollowPath.Builder(
+        swerve,
+        swerve.getSwerveDrive()::getPose,
+        swerve.getSwerveDrive()::getRobotRelativeSpeed,
+        swerve.getSwerveDrive()::setRobotRelativeChassisSpeeds,
+        new PIDController(5.0, 0.0, 0.0),
+        new PIDController(3.0, 0.0, 0.0),
+        new PIDController(2.0, 0.0, 0.0)
+    ).withDefaultShouldFlip()
+     .withPoseReset(swerve.getSwerveDrive()::resetOdometry);
+     
+
+    return BLineCommands.sequence(
+        slapdown.l1Command().withTimeout(1.0),
+        slapdown.rollerOutakeCommand().withTimeout(5),
+        pathBuilder.build(new Path("Pantry-2-red")).withTimeout(5),
+        slapdown.groundCommand()
+    );
+  }
+
   public static Command getPantry2(SwerveDriveSubsystem swerve, BeltDexerSubsystem beltDexer, SlapdownSubsystem slapdown) {
     FollowPath.Builder pathBuilder = new FollowPath.Builder(
         swerve,

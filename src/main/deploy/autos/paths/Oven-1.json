@@ -3,8 +3,8 @@
     {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 0.64907,
-        "y_meters": 3.45471,
+        "x_meters": 1.4744,
+        "y_meters": 6.6367,
         "intermediate_handoff_radius_meters": 0.45,
         "handoff_radius_source": "auto"
       },
@@ -37,7 +37,7 @@
         "source": "auto_velocity"
       },
       {
-        "value": 4.5,
+        "value": 4.49,
         "start_ordinal": 1,
         "end_ordinal": 1,
         "source": "auto_velocity"

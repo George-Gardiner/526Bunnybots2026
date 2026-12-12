@@ -50,6 +50,7 @@ public class RobotContainer
     autoChooser.addOption("Pantry 2", getAutoPantry2());
     autoChooser.addOption("OvenRed", getAutoOvenRed());
     autoChooser.addOption("PantryRed", getAutoPantryRed());
+    autoChooser.addOption("Pantry2Red", getAutoPantry2Red());
     SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
@@ -79,6 +80,10 @@ public class RobotContainer
 
   public Command getAutoOvenRed() {
     return Autos.getOvenRed(swerve, indexer, slapdown);
+  }
+
+  public Command getAutoPantry2Red() {
+    return Autos.getPantry2Red(swerve, indexer, slapdown);
   }
 
   private void configureBindings()

@@ -28,7 +28,8 @@ public class RobotContainer
   // private final Vision vision =  new Vision(
   //               swerve::addVisionMeasurement,
   //               new VisionIOLimelight(camera0Name, swerve::getRotation),
-  //               new VisionIOLimelight(camera1Name, swerve::getRotation));
+  //               new VisionIOLimelight(camera1N
+  // ame, swerve::getRotation));
   private final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
   private final SwerveInputStream driveAngularVelocity =
@@ -47,6 +48,8 @@ public class RobotContainer
     autoChooser.addOption("Oven", getAutoOven());
     autoChooser.addOption("Pantry 1", getAutoPantry1());
     autoChooser.addOption("Pantry 2", getAutoPantry2());
+    autoChooser.addOption("OvenRed", getAutoOvenRed());
+    autoChooser.addOption("PantryRed", getAutoPantryRed());
     SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
@@ -70,18 +73,26 @@ public class RobotContainer
     return Autos.getPantry2(swerve, indexer, slapdown);
   }
 
+  public Command getAutoPantryRed() {
+    return Autos.getPantry1Red(swerve, indexer, slapdown);
+  }
+
+  public Command getAutoOvenRed() {
+    return Autos.getOvenRed(swerve, indexer, slapdown);
+  }
+
   private void configureBindings()
   {
     RobotModeTriggers.test().whileTrue(Commands.idle(swerve).withName("Live Tuning"));
     //Swerve command binds
     swerve.setDefaultCommand(swerve.drive(driveAngularVelocity));
     driverXbox.povLeft().onTrue(swerve.zeroGyro());
-    driverXbox.povUp().onTrue(swerve.toggleVisionMeasurement());
-    driverXbox.povDown().onTrue(swerve.resetOdometryToZero());
-    driverXbox.povRight().onTrue(new AutoAlign(swerve, driveAngularVelocity));
+    // driverXbox.povUp().onTrue(swerve.toggleVisionMeasurement());
+    // driverXbox.povDown().onTrue(swerve.resetOdometryToZero());
+    // driverXbox.povRight().onTrue(new AutoAlign(swerve, driveAngularVelocity));
     //driverXbox.povRight().onTrue(swerve.setWheelsZero());
     // Slapdown command binds
-    driverXbox.b().onTrue(new AutoAlign(swerve, driveAngularVelocity));
+    driverXbox.b().onTrue(slapdown.stowCommand());
     driverXbox.y().onTrue(slapdown.l1Command());
     driverXbox.x().onTrue(slapdown.transferCommand());
     driverXbox.a().onTrue(slapdown.groundCommand());

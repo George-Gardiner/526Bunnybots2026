@@ -71,7 +71,7 @@ public final class Constants {
     public static final double pivotKcos = .58; //in voltage
     public static final double pivotStowAngle = 17;
     public static final double pivotL1Angle = 65;
-    public static final double pivotTransferAngle = 122;
+    public static final double pivotTransferAngle = 105 ; //122 old. also its not transfer anymore its ramp. change later (never)
     public static final double pivotGroundAngle = 142;
     public static final double horizontalAngle = 136.5;
     public static final double rollerDutyCycleSpeed = 0.1;

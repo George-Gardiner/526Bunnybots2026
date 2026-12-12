@@ -25,10 +25,10 @@ public class RobotContainer
   private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
   private final BeltDexerSubsystem indexer = new BeltDexerSubsystem();
   private final SlapdownSubsystem slapdown = new SlapdownSubsystem();
-  private final Vision vision =  new Vision(
-                swerve::addVisionMeasurement,
-                new VisionIOLimelight(camera0Name, swerve::getRotation),
-                new VisionIOLimelight(camera1Name, swerve::getRotation));
+  // private final Vision vision =  new Vision(
+  //               swerve::addVisionMeasurement,
+  //               new VisionIOLimelight(camera0Name, swerve::getRotation),
+  //               new VisionIOLimelight(camera1Name, swerve::getRotation));
   private final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
   private final SwerveInputStream driveAngularVelocity =
